@@ -1,0 +1,21 @@
+/** Chinese names for the documented historical records: title, place, country. */
+export const memoriesZh: Record<string, { title: string; place: string; country: string }> = {
+  'paris-exposition-1900': { title: '世界来到巴黎', place: '巴黎', country: '法国' },
+  'hanoi-long-bien-1902': { title: '横跨红河的大桥', place: '河内', country: '越南' },
+  'new-york-grand-central-1913': { title: '星空下的大厅', place: '纽约', country: '美国' },
+  'tokyo-station-1914': { title: '丸之内的红砖', place: '东京', country: '日本' },
+  'luxor-tutankhamun-1922': { title: '帝王谷中的奇妙之物', place: '卢克索帝王谷', country: '埃及' },
+  'mumbai-gateway-1924': { title: '港口上的门户', place: '孟买', country: '印度' },
+  'barcelona-gaudi-1926': { title: '未完成教堂的建筑师', place: '巴塞罗那', country: '西班牙' },
+  'rio-cristo-1931': { title: '张开双臂守望城市', place: '里约热内卢', country: '巴西' },
+  'london-olympics-1948': { title: '节俭的奥运会', place: '伦敦', country: '英国' },
+  'tokyo-tower-1958': { title: '橙白相间的铁塔', place: '东京', country: '日本' },
+  'liverpool-cavern-1961': { title: '地下室里的午间演出', place: '利物浦', country: '英国' },
+  'bethel-woodstock-1969': { title: '奶牛场上的三天', place: '纽约州贝塞尔', country: '美国' },
+  'florida-apollo-11-1969': { title: '从39A发射台出发', place: '佛罗里达州肯尼迪航天中心', country: '美国' },
+  'sydney-opera-house-1973': { title: '便利朗角上的风帆', place: '悉尼', country: '澳大利亚' },
+  'berlin-wall-1989': { title: '柏林墙打开的那一夜', place: '柏林', country: '德国' },
+  'hoi-an-1999': { title: '被记住的古港', place: '会安', country: '越南' },
+  'mexico-dia-de-muertos-2008': { title: '献给归来者的万寿菊', place: '墨西哥城', country: '墨西哥' },
+  'dubai-burj-khalifa-2010': { title: '沙漠天空中的尖塔', place: '迪拜', country: '阿联酋' },
+}

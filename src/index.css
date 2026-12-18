@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+/* Dark archive theatre: a charcoal stage, pale type, documents laid on the table,
+   small bursts of primary colour (blue action, red signal, golden highlight). */
+@theme {
+  --color-stage: #111113;       /* page */
+  --color-panel: #18181b;       /* sunken panels */
+  --color-raised: #222227;      /* elevated surfaces, map land */
+  --color-slate: #4b4e5d;       /* chrome, hairlines */
+  --color-muted: #9a9cab;       /* secondary text */
+  --color-fg: #e1e1fe;          /* primary text (lilac) */
+  --color-mist: #f8f8f8;
+  --color-cream: #eeeee7;       /* paper documents */
+  --color-charcoal: #222222;    /* text on paper */
+  --color-arc: #0358f7;         /* primary action */
+  --color-accent: #fa3d1d;      /* signal red */
+  --color-spark: #ffb005;       /* golden highlight */
+  --color-sky: #96d0ff;         /* powder blue: links and small accents on dark */
+  --color-coral: #ffada0;
+  --color-pink: #fd02f5;
+
+  --font-display: "Instrument Serif", "DM Serif Display", Georgia, "Songti SC", "Noto Serif SC", "SimSun", serif;
+  --font-serif: "EB Garamond", Georgia, "Songti SC", "Noto Serif SC", "SimSun", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, "PingFang SC", "Microsoft YaHei", monospace;
+  --font-ui: "Nunito", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-label: var(--font-mono);
+
+  --radius-shell: 10px;
+  --radius-control: 16px;
+  --radius-card: 24px;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-stage);
+    color: var(--color-fg);
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* faint film grain, never blocking clicks */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-arc);
+    color: var(--color-mist);
+  }
+}
+
+@layer components {
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  .rule {
+    border-color: color-mix(in srgb, var(--color-slate) 70%, transparent);
+  }
+  .double-rule {
+    border-top: 1px solid var(--color-slate);
+    height: 1px;
+  }
+  /* Archival photograph treatment: monochrome, a little lifted */
+  .plate {
+    filter: grayscale(1) contrast(1.06) brightness(0.98);
+  }
+  .paper-card {
+    background: var(--color-panel);
+    border-radius: var(--radius-control);
+  }
+  .btn {
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.7rem 1.3rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-slate);
+    color: var(--color-fg);
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background: var(--color-raised);
+    border-color: var(--color-muted);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-solid {
+    background: var(--color-arc);
+    border-color: var(--color-arc);
+    color: var(--color-mist);
+  }
+  .btn-solid:hover {
+    background: #2a72ff;
+    border-color: #2a72ff;
+  }
+  .btn-spark {
+    background: var(--color-spark);
+    border-color: var(--color-spark);
+    color: var(--color-charcoal);
+  }
+  .btn-spark:hover {
+    background: #ffc23f;
+    border-color: #ffc23f;
+  }
+  .link-fg {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in srgb, var(--color-muted) 45%, transparent);
+    transition: text-decoration-color 160ms ease, color 160ms ease;
+  }
+  .link-fg:hover {
+    color: var(--color-sky);
+    text-decoration-color: var(--color-sky);
+  }
+  .field {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-slate);
+    padding: 0.5rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    color: var(--color-fg);
+  }
+  .field:focus-visible {
+    outline: none;
+    border-bottom-color: var(--color-sky);
+    box-shadow: 0 1px 0 var(--color-sky);
+  }
+  select.field option {
+    background: var(--color-panel);
+  }
+}
+
+/* Map drawing: slate land on the charcoal stage */
+/* Maps share the phosphor look of the dive: ember sea, amber coastlines. */
+.map-ocean { fill: #140601; }
+.map-graticule, .map-ripple, .map-land, .map-borders, .map-sphere { vector-effect: non-scaling-stroke; }
+.map-graticule { fill: none; stroke: var(--color-spark); stroke-width: 0.5; stroke-opacity: 0.1; }
+.map-ripple { fill: none; stroke: var(--color-spark); stroke-linejoin: round; }
+.map-land { fill: #2e1608; stroke: var(--color-spark); stroke-width: 0.9; stroke-opacity: 0.75; transition: fill 0.25s ease; }
+.map-borders { fill: none; stroke: var(--color-spark); stroke-width: 0.4; stroke-opacity: 0.28; }
+.map-sphere { fill: none; stroke: var(--color-spark); stroke-width: 1; stroke-opacity: 0.4; }
+.map-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-spark) 40%, transparent);
+  background: radial-gradient(ellipse at 50% 45%, #3a1404 0%, #1c0802 55%, #0d0401 100%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.6) inset, 0 40px 80px -40px rgba(0,0,0,.9);
+}
+.map-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(0,0,0,.55) 100%);
+}
+.map-screen.scanlines::after { z-index: 1; }
+.map-hot .map-land { fill: #3d1d09; }
+.map-pill {
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.map-pill:hover, .map-pill:focus-visible { background: var(--color-spark); color: #140601; }
+.map-pill:focus-visible { outline: 2px solid var(--color-mist); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Phosphor layer: cursor bubble, scanlines, flicker, grain ---------- */
+.cursor-bubble__pill {
+  opacity: 0;
+  transform: scale(0.6);
+  transform-origin: 0 0;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.2);
+}
+.cursor-bubble[data-on="1"] .cursor-bubble__pill {
+  opacity: 1;
+  transform: scale(1);
+}
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 2px, transparent 2px 4px);
+  mix-blend-mode: multiply;
+  animation: scan-roll 7s linear infinite;
+}
+@keyframes scan-roll {
+  to { background-position: 0 160px; }
+}
+.phosphor-flicker {
+  background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--color-spark) 14%, transparent), transparent 60%);
+  animation: phosphor-flicker 3.2s infinite;
+}
+@keyframes phosphor-flicker {
+  0%, 100% { opacity: 0.85; }
+  47% { opacity: 1; }
+  49% { opacity: 0.7; }
+  52% { opacity: 1; }
+}
+.phosphor-glow {
+  color: #ffe6cf;
+  text-shadow: 0 0 0.18em color-mix(in srgb, var(--color-spark) 70%, transparent), 0 0 0.6em color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+.glitch-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--color-spark);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+@media (prefers-reduced-motion: reduce) {
+  .scanlines::after, .phosphor-flicker { animation: none; }
+}
+:root { --pad: clamp(18px, 2.2vw, 34px); --vh: 1vh; }
+.phosphor-bg {
+  background:
+    radial-gradient(ellipse at 50% 45%, #4a1a06 0%, #2a0c02 45%, #0d0401 100%);
+}
+.phosphor-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+}
+.dive-word {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13.4vw;
+  line-height: 0.86;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
+}
+@media (max-width: 990px) {
+  .dive-word { font-size: 20vw; }
+}
+@media (max-width: 560px) {
+  .dive-word { font-size: 24vw; }
+}
+.reel-cell {
+  --cell: 42.7vw;
+  width: var(--cell);
+  margin: 0 var(--gap);
+}
+:root { --cell: 42.7vw; --gap: 1.4vw; }
+@media (max-width: 990px) { :root { --cell: 66vw; } .reel-cell { --cell: 66vw; } }
+@media (max-width: 560px) { :root { --cell: 70vw; } .reel-cell { --cell: 70vw; } }
+.dive-statement svg { opacity: 0; transition: opacity 0.4s ease 0.3s; }
+.dive-statement[data-said="1"] svg { opacity: 1; }

@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers, static assets only: the built site in dist/.
+  "name": "memory-atlas",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // client-side routes such as /memory/:id fall back to index.html
+    "not_found_handling": "single-page-application"
+  }
+}
