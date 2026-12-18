@@ -5,16 +5,21 @@ import { graphicMemories } from './graphic'
 /*
  * HOW THIS FILE IS ORGANISED
  * - summary, background, facts: documented history, checkable at sourceUrl (Wikipedia).
- * - images: Wikimedia Commons files, loaded from upload.wikimedia.org. To use your own picture,
+ * - images: Wikimedia Commons files, saved in /public/images/memories (Wikimedia is unreachable in
+ *   mainland China without a VPN); sourceUrl still points to each file's Commons page. To use your own picture,
  *   put it in /public/images and set src: '/images/your-file.jpg'. Leave src out to show a placeholder plate.
  */
 
 const enc = (s: string) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())
 
-/** Build a 960px Wikimedia Commons thumbnail URL from the file's hash path and name. */
-function commons(hash: string, file: string, meta: Omit<ArchivalImage, 'src' | 'sourceUrl'>): ArchivalImage {
+/** A Commons file's local name: its title, ASCII, lower case, dashes. */
+const localName = (file: string) =>
+  file.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\.[a-z]+$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.jpg'
+
+/** A Wikimedia Commons image, served from the 960px copy saved in /public/images/memories. */
+function commons(_hash: string, file: string, meta: Omit<ArchivalImage, 'src' | 'sourceUrl'>): ArchivalImage {
   return {
-    src: `https://upload.wikimedia.org/wikipedia/commons/thumb/${hash}/${enc(file)}/960px-${enc(file)}`,
+    src: `/images/memories/${localName(file)}`,
     sourceUrl: `https://commons.wikimedia.org/wiki/File:${enc(file)}`,
     ...meta,
   }
@@ -502,7 +507,7 @@ const documented: Omit<Memory, 'collection'>[] = [
     sourceUrl: wiki('Fall_of_the_Berlin_Wall'),
     images: [
       {
-        src: 'https://upload.wikimedia.org/wikipedia/commons/1/1c/West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg',
+        src: '/images/memories/west-and-east-germans-at-the-brandenburg-gate-in-1989.jpg',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg',
         alt: 'Crowds standing on the Berlin Wall at the Brandenburg Gate',
         caption: 'West and East Germans at the Brandenburg Gate, 1989.',
