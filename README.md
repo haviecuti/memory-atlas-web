@@ -16,6 +16,7 @@ Needs Node.js 20+ and pnpm.
 pnpm install
 pnpm dev        # http://localhost:5174
 pnpm build      # static site in dist/
+pnpm build:single   # ONE html file (dist-single/graphic-memory-atlas.html) that opens from disk, offline
 ```
 
 ## Deploy (Cloudflare)

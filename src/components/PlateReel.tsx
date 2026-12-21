@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { asset } from '../lib/asset'
 import { useLang } from '../lib/i18n'
 import { Link } from 'react-router-dom'
 import Decode from './Decode'
@@ -225,7 +226,7 @@ function Reel() {
                   aria-label={`${L.title(m)}, ${L.place(m)}, ${m.dateLabel}`}
                 >
                   <span className="block aspect-[960/590] overflow-hidden rounded-[12px] border border-spark/40 bg-[#1a1512] shadow-[0_30px_60px_-30px_rgba(0,0,0,.8)]">
-                    {img && <img src={img.src} alt="" draggable={false} className="h-full w-full object-contain" loading="lazy" />}
+                    {img && <img src={asset(img.src)} alt="" draggable={false} className="h-full w-full object-contain" loading="lazy" />}
                   </span>
                 </Link>
                 <div className={`label mt-3.5 flex justify-between gap-4 text-muted transition-opacity duration-[400ms] ${selected ? 'opacity-100' : 'opacity-0'}`}>

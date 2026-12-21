@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { ArchivalImage as Img } from '../lib/types'
+import { asset } from '../lib/asset'
 
 interface Props {
   image: Img
@@ -46,7 +47,7 @@ export default function ArchivalImage({ image, index, className = '', eager, fit
 
   return (
     <img
-      src={image.src}
+      src={asset(image.src)}
       alt={image.alt}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
